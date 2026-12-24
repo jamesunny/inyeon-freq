@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>인연주파수 — 인연·재회·부자 주파수 힐링 사운드</title>
+  <meta name="description" content="인연주파수 — 528Hz 인연, 432Hz 재회, 888Hz 부자 주파수와 따뜻한 펠트 피아노 선율을 담은 모바일 힐링 사운드 앱. 개인 맞춤 주파수 진단과 오늘의 확언 카드.">
+  <meta name="theme-color" content="#0d081c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="인연주파수">
+  <meta property="og:site_name" content="인연주파수">
+  <meta property="og:title" content="인연주파수 — 인연·재회·부자 주파수 힐링 사운드">
+  <meta property="og:description" content="좋은 인연을 끌어당기는 528Hz, 다시 이어지는 432Hz, 풍요를 부르는 888Hz. 따뜻한 펠트 피아노와 실시간 주파수 파동을 담은 힐링 사운드 앱.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inyeon-freq.vercel.app/">
+  <meta property="og:image" content="https://inyeon-freq.vercel.app/assets/art/og.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="인연주파수 — 인연·재회·부자 주파수 힐링 사운드">
+  <meta name="twitter:image" content="https://inyeon-freq.vercel.app/assets/art/og.webp">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/art/hero.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="phone" id="phone" data-mode="inyeon">
+
+  <!-- Phaser 3 캔버스 (코스믹 배경 · 여신 · 오라 오브 · 주파수 파동) -->
+  <div class="phaser-host" id="gameCanvasHost" aria-hidden="true"></div>
+
+  <!-- 상단 바 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-star">✦</span>
+      <span class="brand-name">인연주파수</span>
+    </div>
+    <div class="top-right">
+      <button class="top-chip" id="streakChip" type="button" aria-label="연속 청취 일수">
+        <span class="fire">🔥</span><span id="streakChipNum">0</span>일
+      </button>
+    </div>
+  </header>
+
+  <!-- 스크롤 본문 -->
+  <main class="scroll" id="mainScroll">
+
+    <!-- ================= HOME : 주파수 ================= -->
+    <section class="view" id="view-home" data-view="home">
+
+      <div class="hero-stage" id="heroStage" aria-label="인연주파수 스테이지 — 탭하면 파동이 퍼져요">
+        <div class="hero-copy">
+          <div class="hero-eyebrow" id="heroModeEyebrow">💘 무료 주파수</div>
+          <h1 class="hero-title" id="heroModeName">인연주파수</h1>
+          <div class="hero-sub" id="heroModeSub">528Hz 사랑·끌림 + 639Hz 인연 연결</div>
+          <div class="hero-tagline" id="heroTagline">사랑과 끌림의 파동</div>
+        </div>
+        <div class="hero-hint" aria-hidden="true">✨ 화면을 탭하면 파동이 퍼져요</div>
+      </div>
+
+      <!-- 3대 주파수 모드 -->
+      <div class="mode-row" id="modeRow" role="tablist" aria-label="주파수 모드 선택">
+        <button class="mode-card" type="button" data-mode="inyeon" role="tab">
+          <span class="mc-art"><img src="assets/art/mode-inyeon.webp" alt="" width="720" height="960" decoding="async"></span>
+          <span class="mc-name">💘 인연</span>
+          <span class="mc-hz">528·639Hz</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="jaehoe" role="tab">
+          <span class="mc-art"><img src="assets/art/mode-jaehoe.webp" alt="" width="720" height="960" decoding="async"></span>
+          <span class="mc-name">💞 재회</span>
+          <span class="mc-hz">432·639Hz</span>
+        </button>
+        <button class="mode-card" type="button" data-mode="buja" role="tab">
+          <span class="mc-art"><img src="assets/art/mode-buja.webp" alt="" width="720" height="960" decoding="async"></span>
+          <span class="mc-name">💰 부자</span>
+          <span class="mc-hz">888·741Hz</span>
+        </button>
+      </div>
+
+      <!-- 지금 듣는 주파수 -->
+      <div class="card now-card" id="nowCard">
+        <div class="now-head">
+          <div>
+            <div class="now-title" id="nowModeName">💘 인연주파수</div>
+            <div class="now-hz" id="nowHzLabel">528Hz · 639Hz</div>
+          </div>
+          <div class="now-badge" id="nowBadge">무료</div>
+        </div>
+        <p class="now-desc" id="nowDesc"></p>
+        <div class="chips" id="toneChips"></div>
+        <div class="row-label">타이머</div>
+        <div class="chip-group" id="timerGroup" role="group" aria-label="타이머">
+          <button class="chip" type="button" data-min="3">3분</button>
+          <button class="chip" type="button" data-min="10">10분</button>
+          <button class="chip" type="button" data-min="30">30분</button>
+          <button class="chip" type="button" data-min="0">∞ 무한</button>
+        </div>
+      </div>
+
+      <!-- 사운드 레이어 -->
+      <div class="card layers-card" id="layersCard">
+        <div class="card-title-row">
+          <div class="card-title">🎼 사운드 레이어</div>
+          <div class="card-note">듣기 좋은 힐링 음악으로 조절하세요</div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-info">
+            <div class="layer-name">펠트 피아노 선율</div>
+            <div class="layer-desc">부드러운 어택 · 긴 릴리즈의 따뜻한 피아노 아르페지오 &amp; 코드 패드</div>
+          </div>
+          <label class="switch" aria-label="펠트 피아노 선율 켜기/끄기">
+            <input type="checkbox" id="pianoToggle" checked>
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <div class="slider-row">
+          <label for="pianoVol">피아노 볼륨</label>
+          <input type="range" id="pianoVol" min="0" max="100" value="75" aria-label="피아노 볼륨">
+          <span class="slider-val" id="pianoVolVal">75</span>
+        </div>
+
+        <div class="row-label">앰비언트</div>
+        <div class="chip-group" id="ambientGroup" role="group" aria-label="앰비언트 선택">
+          <button class="chip" type="button" data-ambient="none">없음</button>
+          <button class="chip" type="button" data-ambient="bowl">🥣 싱잉볼</button>
+          <button class="chip" type="button" data-ambient="rain">🌧️ 빗소리</button>
+        </div>
+        <div class="slider-row">
+          <label for="ambientVol">앰비언트 볼륨</label>
+          <input type="range" id="ambientVol" min="0" max="100" value="55" aria-label="앰비언트 볼륨">
+          <span class="slider-val" id="ambientVolVal">55</span>
+        </div>
+
+        <div class="slider-row">
+          <label for="hzVol">순수 Hz 톤</label>
+          <input type="range" id="hzVol" min="0" max="100" value="55" aria-label="순수 Hz 톤 볼륨">
+          <span class="slider-val" id="hzVolVal">55</span>
+        </div>
+        <div class="slider-row">
+          <label for="masterVol">전체 볼륨</label>
+          <input type="range" id="masterVol" min="0" max="100" value="80" aria-label="전체 볼륨">
+          <span class="slider-val" id="masterVolVal">80</span>
+        </div>
+      </div>
+
+      <div class="tip-line">🎧 이어폰으로 들으면 바이노럴 비트가 더 잘 느껴져요 · 화면을 잠그지 말고 틀어 두세요</div>
+    </section>
+
+    <!-- ================= DIAGNOSE : 맞춤 진단 ================= -->
+    <section class="view hide" id="view-diagnose" data-view="diagnose">
+      <div class="page-head">
+        <h2 class="page-title">🔮 나의 주파수 진단</h2>
+        <p class="page-sub">이름·생년월일·오늘의 소원을 적으면 오늘 나에게 맞는 주파수 공명 점수와 추천 Hz, 오늘의 확언 카드를 만들어 드려요.</p>
+      </div>
+
+      <form class="card form-card" id="diagForm" autocomplete="off">
+        <div class="field">
+          <label for="diagName">이름</label>
+          <input type="text" id="diagName" name="name" maxlength="16" placeholder="예: 형선" required>
+        </div>
+        <div class="field">
+          <label for="diagBirth">생년월일</label>
+          <input type="date" id="diagBirth" name="birth" min="1900-01-01" max="2026-12-31">
+        </div>
+        <div class="field">
+          <label for="diagWish">오늘의 소원 <span class="opt">(선택)</span></label>
+          <input type="text" id="diagWish" name="wish" maxlength="40" placeholder="예: 좋은 인연을 만나고 싶어요 / 재물운">
+        </div>
+        <div class="field">
+          <label for="diagInitials">상대방 이니셜 <span class="opt">(선택)</span></label>
+          <input type="text" id="diagInitials" name="initials" maxlength="4" placeholder="예: J">
+        </div>
+        <button class="primary-btn" type="submit" id="diagSubmit">✦ 나의 주파수 진단하기</button>
+      </form>
+
+      <div class="result-wrap hide" id="diagResult"></div>
+    </section>
+
+    <!-- ================= RECORD : 기록 ================= -->
+    <section class="view hide" id="view-record" data-view="record">
+      <div class="page-head">
+        <h2 class="page-title">📿 나의 기록</h2>
+        <p class="page-sub">매일의 청취 기록과 소원 노트가 이 기기에 소중히 저장됩니다.</p>
+      </div>
+
+      <div class="card streak-card">
+        <div class="streak-top">
+          <div class="streak-block">
+            <div class="streak-num"><span id="streakNum">0</span>일</div>
+            <div class="streak-label">연속 청취</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" id="todayMin">0분</div>
+            <div class="stat-label">오늘 들은 시간</div>
+          </div>
+          <div class="stat-block">
+            <div class="stat-num" id="totalMin">0분</div>
+            <div class="stat-label">누적 시간</div>
+          </div>
+        </div>
+        <div class="week-chart" id="weekChart"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">🌙 소원 노트</div>
+          <div class="card-note">오늘의 소원을 적어 두세요</div>
+        </div>
+        <form class="note-form" id="noteForm">
+          <input type="text" id="noteInput" maxlength="80" placeholder="예: 이번 주 안에 좋은 소식이 오기를">
+          <button type="submit" class="small-btn" id="noteSave">저장</button>
+        </form>
+        <div class="note-list" id="noteList"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <div class="card-title">✨ 최근 진단 기록</div>
+        </div>
+        <div class="hist-list" id="diagHistory"></div>
+      </div>
+    </section>
+
+    <!-- ================= PREMIUM : 프리미엄 ================= -->
+    <section class="view hide" id="view-premium" data-view="premium">
+      <div class="page-head">
+        <h2 class="page-title">💎 프리미엄 주파수</h2>
+        <p class="page-sub">더 깊은 파동을 위한 심층 주파수 팩 — 미리 듣고, 체험 열람도 해 보세요.</p>
+      </div>
+      <div class="pack-list" id="packList"></div>
+      <div class="tip-line">※ 이 앱의 결제 화면은 체험용 데모이며 실제 금액이 청구되지 않습니다.</div>
+    </section>
+
+  </main>
+
+  <!-- 미니 플레이어 (항상 보이는 재생 바) -->
+  <div class="miniplayer" id="miniPlayer">
+    <button class="play-btn" id="playBtn" type="button" aria-label="재생">
+      <span class="play-icon" id="playIcon">▶</span>
+    </button>
+    <div class="mp-info">
+      <div class="mp-mode" id="mpMode">💘 인연주파수</div>
+      <div class="mp-sub" id="mpSub">528Hz · 639Hz · 10분</div>
+    </div>
+    <div class="mp-right">
+      <div class="mp-remain" id="mpRemain">10:00</div>
+      <div class="mp-state" id="mpState">준비됨</div>
+    </div>
+  </div>
+
+  <!-- 하단 네비게이션 -->
+  <nav class="bottomnav" id="bottomNav" aria-label="하단 메뉴">
+    <button class="nav-btn active" type="button" data-nav="home">
+      <span class="nav-ico">✦</span><span class="nav-lbl">주파수</span>
+    </button>
+    <button class="nav-btn" type="button" data-nav="diagnose">
+      <span class="nav-ico">🔮</span><span class="nav-lbl">진단</span>
+    </button>
+    <button class="nav-btn" type="button" data-nav="record">
+      <span class="nav-ico">📿</span><span class="nav-lbl">기록</span>
+    </button>
+    <button class="nav-btn" type="button" data-nav="premium">
+      <span class="nav-ico">💎</span><span class="nav-lbl">프리미엄</span>
+    </button>
+  </nav>
+
+  <!-- 탭 파동 확언 문구 레이어 -->
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+  <!-- 바텀 시트 (프리미엄 · 리포트) -->
+  <div class="sheet-backdrop hide" id="sheetBackdrop"></div>
+  <div class="sheet hide" id="packSheet" role="dialog" aria-modal="true" aria-label="프리미엄 팩">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="packSheetClose" type="button" aria-label="닫기">✕</button>
+    <div class="sheet-body" id="packSheetBody"></div>
+  </div>
+  <div class="sheet hide" id="reportSheet" role="dialog" aria-modal="true" aria-label="맞춤 파동 리포트">
+    <div class="sheet-handle"></div>
+    <button class="sheet-close" id="reportSheetClose" type="button" aria-label="닫기">✕</button>
+    <div class="sheet-body" id="reportSheetBody"></div>
+  </div>
+
+  <div class="toast hide" id="toast" role="status"></div>
+</div>
+
+<script>window.__inyeonErrors = []; window.addEventListener('error', function (e) { window.__inyeonErrors.push(String(e.message || e.error || 'error')); }); window.addEventListener('unhandledrejection', function (e) { window.__inyeonErrors.push('rejection: ' + String(e.reason)); });</script>
+<script src="vendor/phaser.min.js" defer></script>
+<script src="js/modes.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/diagnose.js" defer></script>
+<script src="js/audio.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
