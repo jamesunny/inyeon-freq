@@ -25,7 +25,9 @@
   <link rel="preload" as="image" href="assets/art/hero.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <!-- 구글 글꼴 CSS 는 렌더링을 막지 않게 비동기로 (display=swap 이라 글꼴이 오면 바뀐다) -->
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/app.css">
 <!-- Google Analytics 4 (gtag.js) — web builds only (native app builds are skipped) -->
 <script>(function(){try{if(location.protocol==='file:'||location.protocol==='capacitor:'||(window.Capacitor&&typeof window.Capacitor.isNativePlatform==='function'&&window.Capacitor.isNativePlatform()))return;}catch(e){}window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-5NQQ7HT6NN');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-5NQQ7HT6NN';document.head.appendChild(s);})();</script>
